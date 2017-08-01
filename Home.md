@@ -1,62 +1,71 @@
 # 「人工知能と脳科学の対照と融合」若手サマースクール 2017
 
-新学術領域[「人工知能と脳科学の対照と融合」若手サマースクール 2017](http://www.brain-ai.jp/jp/summer_school2017/) 
-## インストールに必要なもの
-- Ubuntu 16.04
-- Docker
-- git
+新学術領域[「人工知能と脳科学の対照と融合」若手サマースクール 2017](http://www.brain-ai.jp/jp/summer_school2017/)の強化学習のデモに関する情報です． [インストール](Installation)
 
 # OpenAI GymとROS
-```sh
-uchibe@X260$ git pull https://https://github.com/uchibe/ai-bs-summer17.git
-uchibe@X260$ cd ai-bs-summer17
-uchibe@ai-bs-summer17$ ./run.sh ros_cpu
+[Robot Operation System (ROS)](http://wiki.ros.org/)はロボット開発を支援するライブラリをツールをまとめたソフトウェアの集合です．ROSを簡単に使用するためのWebサービスとして[ROS Development Studio](http://www.theconstructsim.com/rds-ros-development-studio/)があり，[Gymを試すための環境](http://www.theconstructsim.com/machine-learning-openai-gym-ros-development-studio-2/)も提供されています．
+
+```shell-session:Terminal1
+$ git pull https://https://github.com/uchibe/ai-bs-summer17.git
+$ cd ai-bs-summer17
+$ ./run.sh ros_cpu
 ```
 
-# Roboschool
-Gymではヒューマノイドロボットなどの複雑なダイナミクスを持つ環境も提供していますが，実行するためには[MuJoCo](http://www.mujoco.org/)と呼ばれる有償のライブラリが必要です．[OpenAI Roboschool](https://github.com/openai/roboschool)はMuJoCoの代替となるもので，物理計算エンジンとして[Bullet](http://bulletphysics.org/wordpress/)を使用しています．なおMuJoCoの学生ライセンスは今はフリーとなっていますので，あなたが学生ならMuJoCoを使うのが良いかもしれません．
+```shell-session:Terminal1
+roslaunch myturtlebot_gazebo myturtle_simplemaze_brick.launch
+```
+```shell-session
+$ docker exec -it ros_cpu bash
+# python skeleton.py
+```
+```shell-session
+# gzclient
+```
+```shell-session:Terminal4
+# rosrun image_view image_view image:=/camera/rgb/image_view
+```
 
-```sh
-uchibe@x260:ai-bs-summer17$ ./run roboschool_cpu
-root@x260:~# cd ai-bs-summer17/roboschool
+
+# Roboschool
+Gymではヒューマノイドロボットなどの複雑なダイナミクスを持つ環境も提供していますが，実行するためには[MuJoCo](http://www.mujoco.org/)と呼ばれる有償のライブラリが必要です．[OpenAI Roboschool](https://github.com/openai/roboschool)はMuJoCoの代替となるもので，物理計算エンジンとして[Bullet](http://bulletphysics.org/wordpress/)を使用しています．なおMuJoCoの[学生ライセンスは今はフリー](https://www.roboti.us/license.html)となっていますので，あなたが学生ならMuJoCoを使うのが良いかもしれません．
+
+```shell-session
+$ ./run roboschool_cpu
+# cd ai-bs-summer17/roboschool
 ```
 Note that uchibe and x260 are my username and hostname, respectively.
 
-Pretrained model
-```sh
-root@x260:roboschool# python3 $ROBOSCHOOL_PATH/agent_zoo/RoboschoolHumanoidFlagrun_v1_2017jul.py
-```
 
-```sh
-root@x260:roboschool# python3 $ROBOSCHOOL_PATH/agent_zoo/demo_race2.py
-```
 
-```sh
-root@x260:roboschool# python3 train_a3c_gym.py 8 --env RoboschoolInvertedPendulum-v1 --arch LSTMGaussian --t-max 50
-root@x260:roboschool# python3 train_ddpg_gym.py
-```
-
-Pretrained model
-```sh
-python3 $ROBOSCHOOL_PATH/agent_zoo/RoboschoolHumanoidFlagrun_v1_2017jul.py
-```
-
-```sh
-python3 $ROBOSCHOOL_PATH/agent_zoo/demo_race2.py
-```
 
 ### Baselines
-[OpenAI Baselines](https://blog.openai.com/openai-baselines-dqn/) is a set of implementations of reinforcement algorithms. In the container, use python3 to run the sample prorams as follows: 
-```sh
-$ python3 -m baselines.deepq.experiments.train_cartpole
+[Baselines](https://blog.openai.com/openai-baselines-dqn/)はOpenAIによって実装された強化学習アルゴリズムの集合です．Dockerのコンテナ内で学習済みの行動を見たい場合には次のようにします．
+
+```shell-session
+# python3 $ROBOSCHOOL_PATH/agent_zoo/RoboschoolHumanoidFlagrun_v1_2017jul.py
+# python3 $ROBOSCHOOL_PATH/agent_zoo/demo_race2.py
+```
+
+
+```shell-session
+# python3 -m baselines.deepq.experiments.train_cartpole
 ```
 Load the model saved in cartpole_model.pkl and visualize the learned policy
+```shell-session
+# python3 -m baselines.deepq.experiments.enjoy_cartpole
 ```
-python3 -m baselines.deepq.experiments.enjoy_cartpole
+```sheell-session
+# python3 -m baselines.deepq.experiments.train_pong
 ```
+```shell-session
+# python3 -m baselines.deepq.experiments.enjoy_pong
 ```
-python3 -m baselines.deepq.experiments.train_pong
+
+### ChainerRL
+
+```shell-session
+# python3 train_a3c_gym.py 8 --env RoboschoolInvertedPendulum-v1 --arch LSTMGaussian --t-max 50
+# python3 train_ddpg_gym.py
 ```
-```
-python3 -m baselines.deepq.experiments.enjoy_pong
-```
+
+### Keras-RL
