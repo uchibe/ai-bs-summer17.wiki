@@ -53,38 +53,51 @@ CartPoleはすぐに学習できますが，Pongはそれなりに時間がか�
 ## Keras-RL
 [Keras-RL](https://github.com/matthiasplappert/keras-rl)はMatthias Plappertが開発した強化学習アルゴリズムの集合で，Kerasをベースにしています．
 
-# Robot Operating System and Gym
-[Robot Operation System (ROS)](http://wiki.ros.org/)はロボット開発を支援するライブラリをツールをまとめたソフトウェアの集合です．ROSを簡単に使用するためのWebサービスとして[ROS Development Studio](http://www.theconstructsim.com/rds-ros-development-studio/)があり，[Gymを試すための環境](http://www.theconstructsim.com/machine-learning-openai-gym-ros-development-studio-2/)も提供されています．
+## Rllab
+今回はインストールしていませんが，[Rllab](https://github.com/openai/rllab)もPieter Abbeelらのグループが開発した強化学習アルゴリズムの集合です．
 
-しかし，このサービスは月に50時間しか利用できないため，ROSとGymを使って本格的に勉強するには物足りません．
+# Robot Operating System and Gym
+GymとRoboschoolを組み合わせれば多自由度を持つロボットの制御を試すことができますが，現在のRoboschoolではカメラなどの画像情報を使ったシミュレーションは困難なこと，ロボットの外部環境の記述方法が貧弱であるなど，できることの多くは歩行などに限定されているのが現状です．
+
+一方ロボティクスの分野では[Robot Operation System (ROS)](http://wiki.ros.org/)を使った開発が盛んです．ROSはロボット開発を支援するライブラリをツールをまとめたソフトウェアの集合で，[Gazebo](http://gazebosim.org/)を使ったシミュレーションと実際のロボットの制御を（原理的には）意識することなく制御用ソフトウェアを開発できます．
+
+ROSを簡単に使用するためのWebサービスとして[ROS Development Studio](http://www.theconstructsim.com/rds-ros-development-studio/)があり，[Gymを試すための環境](http://www.theconstructsim.com/machine-learning-openai-gym-ros-development-studio-2/)も提供されています．しかし，このサービスは月に50時間しか利用できないため，ROSとGymを使って本格的に勉強するには物足りません．またこのサービスではErle Roboticsが公開している[Gym-Gazebo](https://github.com/erlerobot/gym-gazebo)をベースにしていますが，公開されているDockerfileは今ではイメージ作成にエラーが出ること，ROSのバージョンが古い，など様々な問題があります．
+
+そこでGymとROSを組み合わせたシミュレーションがUbuntu 16.04とROS Kineticの組み合わせでも可能なようにGym-Gazeboを修正しました．Dockerがインストールされていれば自動的にイメージがダウンロードされてコンテナを実行します．
 
 ```shell-session
 $ ./run.sh ros_cpu
 ```
 
-Dockerがインストールされていれば自動的にイメージがダウンロードされてコンテナを実行します．
+まずは1つ目のターミナルでコンテナを起動し，シミュレータを実行します．入力補完が使えるので，`roslaunch myt`の後でTabキーを押してください．
 
 ```shell-session
 # roslaunch myturtlebot_gazebo myturtle_simplemaze_brick.launch
 ```
+
+次に二つ目のターミナルを開き，コンテナに入ります．
+
 ```shell-session
 $ docker exec -it ros_cpu bash
 # cd catkin_ws/src/myturtle_gazebo/scripts
 # python skeleton.py
 ```
 
-ロボットの環境を見るためには3番目のターミナルでビューアを起動します．
+ロボットの環境を見るためには3番目のターミナルでビューアを起動します．もしローカルに同じバージョンのgazeboをインストールしていればコンテナに入ることなく直接gzclientで環境を見るとことができます．
 
 ```shell-session
+$ docker exec -it ros_cpu bash
 # gzclient
 ```
 
-もしローカルに同じバージョンのgazeboをインストールしていればコンテナに入ることなく直接gzclientで環境を見るとことができます．
+最後にロボットから見たカメラ画像を見るためには，コンテナ内でimage_viewを起動します．
 
-```shell-session:Terminal4
+```shell-session
+$ docker exec -it ros_cpu bash
 # rosrun image_view image_view image:=/camera/rgb/image_raw
 ```
 
+ROS Kineticがローカルにもインストールされていればコンテナに入ることなくimage_viewを利用できます．
 
 # その他
 自分で確認したい人は[インストールのページ](Installation)を参考にしてください．
