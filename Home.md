@@ -5,24 +5,33 @@
 # OpenAI GymとROS
 [Robot Operation System (ROS)](http://wiki.ros.org/)はロボット開発を支援するライブラリをツールをまとめたソフトウェアの集合です．ROSを簡単に使用するためのWebサービスとして[ROS Development Studio](http://www.theconstructsim.com/rds-ros-development-studio/)があり，[Gymを試すための環境](http://www.theconstructsim.com/machine-learning-openai-gym-ros-development-studio-2/)も提供されています．
 
-```shell-session:Terminal1
+```shell-session
 $ git pull https://https://github.com/uchibe/ai-bs-summer17.git
 $ cd ai-bs-summer17
 $ ./run.sh ros_cpu
 ```
 
-```shell-session:Terminal1
-roslaunch myturtlebot_gazebo myturtle_simplemaze_brick.launch
+Dockerがインストールされていれば自動的にイメージがダウンロードされてコンテナを実行します．
+
+```shell-session
+# roslaunch myturtlebot_gazebo myturtle_simplemaze_brick.launch
 ```
 ```shell-session
 $ docker exec -it ros_cpu bash
+# cd catkin_ws/src/myturtle_gazebo/scripts
 # python skeleton.py
 ```
+
+ロボットの環境を見るためには3番目のターミナルでビューアを起動します．
+
 ```shell-session
 # gzclient
 ```
+
+もしローカルに同じバージョンのgazeboをインストールしていればコンテナに入ることなく直接gzclientで環境を見るとことができます．
+
 ```shell-session:Terminal4
-# rosrun image_view image_view image:=/camera/rgb/image_view
+# rosrun image_view image_view image:=/camera/rgb/image_raw
 ```
 
 
